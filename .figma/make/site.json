@@ -1,0 +1,11 @@
+{
+  "title": "Human Rights",
+  "description": "Explore simple wireframes and gameplay flows for Sam’s Scenario 1, styled to match the reference videos.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

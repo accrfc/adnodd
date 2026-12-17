@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  --color-paper: #fff9ed;
+  --color-ink: #14213e;
+  --color-accent: #223c9b;
+  --color-accent-deep: #19317b;
+  --color-wash: #e4edff;
+  --color-line: #c6d4ef;
+  --color-muted: #303d58;
+  --color-trim: #a6bcf2;
+  --color-sun: #ffda58;
+  --color-mint: #99f4cd;
+  --color-sam-lavender: #d9cef4;
+  --color-sam-paper: #f2eef9;
+  --color-sam-purple: #4e337f;
+  --color-sam-plum: #39265d;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    /* Focus must replace decorative utility shadows and selection rings. */
+    box-shadow: 0 0 0 6px var(--focus-halo, #fff) !important;
+  }
+
+  @media (forced-colors: active) {
+    :where(a, button, input, select, textarea, summary, video, [role='button'], [role='tab']):focus-visible {
+      outline-color: Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
