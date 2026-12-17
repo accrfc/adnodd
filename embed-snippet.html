@@ -1,0 +1,28 @@
+<!-- Llanhafren game: paste into a WordPress "Custom HTML" block.
+     Replace GAME_URL with the address of llanhafren.html on your site. -->
+<iframe
+  id="llanhafren-game"
+  src="GAME_URL"
+  title="Llanhafren: Hawliau Dynol a Dinasyddiaeth / Human Rights &amp; Citizenship"
+  style="display:block;width:100%;height:900px;border:0;"
+  allow="autoplay; fullscreen"
+  allowfullscreen
+></iframe>
+<script>
+(function () {
+  var frame = document.getElementById('llanhafren-game');
+  function hello() {
+    frame.contentWindow.postMessage({ source: 'llanhafren-host', type: 'hello' }, '*');
+  }
+  frame.addEventListener('load', hello);
+  window.addEventListener('message', function (e) {
+    if (e.source !== frame.contentWindow || !e.data || e.data.source !== 'llanhafren') return;
+    if (e.data.type === 'ready') hello();
+    if (e.data.type === 'height') frame.style.height = e.data.height + 'px';
+    if (e.data.type === 'top') {
+      var top = frame.getBoundingClientRect().top;
+      if (top < 0) window.scrollBy(0, top - 20);
+    }
+  });
+})();
+</script>
